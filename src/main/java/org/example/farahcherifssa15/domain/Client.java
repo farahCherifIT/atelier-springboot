@@ -1,45 +1,33 @@
 package org.example.farahcherifssa15.domain;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
+import lombok.experimental.FieldDefaults;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "client")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@ToString
+@FieldDefaults(level = AccessLevel.PRIVATE)
 
 public class Client {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long idClient;
+    Long idClient;
+    String nom;
+    String prenom;
+    String email;
+    String telephone;
+    String numPermis;
+    LocalDate dateInscription;
 
-    @Column(nullable = false, length = 50)
-    private String nom;
-
-    @Column(nullable = false, length = 50)
-    private String prenom;
-
-    @Column(nullable = false, unique = true, length = 100)
-    private String email;
-
-    @Column(length = 20)
-    private String telephone;
-
-    @Column(nullable = false, unique = true, length = 30)
-    private String numPermis;
-
-    @Column(nullable = false)
-    private LocalDate dateInscription;
-
-    @OneToMany(mappedBy = "client")
-    List<Reservation> reservations;
+    @OneToMany(mappedBy = "client", cascade = CascadeType.PERSIST)
+    List<Reservation> reservations = new ArrayList<>();
 }

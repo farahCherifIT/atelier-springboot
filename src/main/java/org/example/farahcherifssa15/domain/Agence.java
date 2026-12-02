@@ -2,41 +2,33 @@ package org.example.farahcherifssa15.domain;
 
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
+import lombok.experimental.FieldDefaults;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "agence")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@ToString
+@FieldDefaults(level = AccessLevel.PRIVATE)
 
 public class Agence {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long idAgence;
-
-    @Column(nullable = false, length = 100)
-    private String nom;
-
-    @Column(nullable = false, length = 50)
-    private String ville;
-
-    @Column(nullable = false, length = 150)
-    private String adresse;
-
-    @Column(length = 20)
-    private String telephone;
+    Long idAgence;
+    String nom;
+    String ville;
+    String adresse;
+    String telephone;
 
     @OneToMany(mappedBy = "agence")
-    List<Vehicule> vehicules;
+    List<Vehicule> vehicules = new ArrayList<>();
 
     @OneToMany(mappedBy = "agence")
-    List<Employe> employees;
+    List<Employe> employees = new ArrayList<>();
 }

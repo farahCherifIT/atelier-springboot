@@ -1,15 +1,14 @@
 package org.example.farahcherifssa15.domain;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
+import lombok.experimental.FieldDefaults;
 
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "maintenance")
+@ToString
+@FieldDefaults(level = AccessLevel.PRIVATE)
 @Getter
 @Setter
 @NoArgsConstructor
@@ -19,16 +18,11 @@ public class Maintenance {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long idMaintenance;
+    Long idMaintenance;
+    LocalDate dateDebut;
+    LocalDate dateFin;
+    String description;
 
-    @Column(nullable = false)
-    private LocalDate dateDebut;
-
-    private LocalDate dateFin;
-
-    @Column(length = 255)
-    private String description;
-
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     Vehicule vehicule;
 }

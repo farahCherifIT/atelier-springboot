@@ -1,29 +1,28 @@
 package org.example.farahcherifssa15.domain;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
+import lombok.experimental.FieldDefaults;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Entity
-@Table(name = "equipement")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@ToString
+@FieldDefaults(level = AccessLevel.PRIVATE)
 
 public class Equipement {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long idEquipement;
+    Long idEquipement;
+    String libelle;
 
-    @Column(nullable = false, length = 100)
-    private String libelle;
-
-    @ManyToMany(mappedBy = "equipements")
-    List<Vehicule> vehicules;
+    @ManyToMany(mappedBy = "equipements", fetch =FetchType.LAZY)
+    Set<Vehicule> vehicules = new HashSet<>();
 }
